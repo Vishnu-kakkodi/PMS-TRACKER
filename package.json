@@ -1,0 +1,44 @@
+{
+  "name": "staff-panel",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "concurrently": "^8.2.2"
+  },
+  "scripts": {
+    "react-start": "react-scripts start",
+    "electron": "electron .",
+    "start": "concurrently \"npm run react-start\" \"npm run electron\"",
+    "build": "react-scripts build",
+    "dist": "electron-builder"
+  },
+"build": {
+  "appId": "com.staff.panel",
+  "productName": "Staff Panel",
+  "files": [
+    "build/**/*",
+    "main.js",
+    "node_modules/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "assets/logo.ico"
+  }
+},
+  "browserslist": {
+    "production": [">0.2%", "not dead", "not op_mini all"],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
